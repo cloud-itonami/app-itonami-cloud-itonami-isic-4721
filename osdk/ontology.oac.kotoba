@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4721
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.specializedfoodretail4721.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4721")
+  (:iri-base "https://itonami.cloud/ns/specialized-food-retail-4721#")
+
+  (class :specialized-food-retail-4721/SpecializedFoodStore
+    (:extends [:kotoba/Resource])
+    (:implements [:specialized-food-retail-4721/DomainGovernedArtifact])
+    (:primary-key :specialized-food-retail-4721/entityId)
+    (:required [:specialized-food-retail-4721/entityId :specialized-food-retail-4721/storeName :specialized-food-retail-4721/isicCode :specialized-food-retail-4721/businessRegistrationExists :specialized-food-retail-4721/healthPermitExists :specialized-food-retail-4721/independentlyVerified :specialized-food-retail-4721/storeType])
+    (:invariant "The target store's business registration AND health permit must exist AND be independently registered/verified in the store.")
+    (:meaning "HARD governor check — permanent, un-overridable"))
+
+  (class :specialized-food-retail-4721/GovernorProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:specialized-food-retail-4721/DomainGovernedArtifact])
+    (:primary-key :specialized-food-retail-4721/entityId)
+    (:required [:specialized-food-retail-4721/entityId :specialized-food-retail-4721/proposalType :specialized-food-retail-4721/effect :specialized-food-retail-4721/submittedAt :specialized-food-retail-4721/targetStoreId :specialized-food-retail-4721/proposalPayload])
+    (:invariant "Any proposal must carry :effect :propose; any other :effect value is rejected.")
+    (:meaning "HARD governor check — permanent, un-overridable"))
+
+  (class :specialized-food-retail-4721/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:specialized-food-retail-4721/DomainGovernedArtifact])
+    (:primary-key :specialized-food-retail-4721/entityId)
+    (:required [:specialized-food-retail-4721/entityId :specialized-food-retail-4721/decisionOutcome :specialized-food-retail-4721/decidedAt :specialized-food-retail-4721/governorChecksPassed :specialized-food-retail-4721/governorChecksFailed :specialized-food-retail-4721/decisionRationale :specialized-food-retail-4721/proposalId])
+    (:invariant "Finalizing a food-safety-clearance decision, overriding an allergen-exclusion requirement, direct refrigeration/slicing/processing-equipment")
+    (:meaning "HARD governor check — permanent, un-overridable"))
+
+  (class :specialized-food-retail-4721/FoodSafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:specialized-food-retail-4721/DomainGovernedArtifact])
+    (:primary-key :specialized-food-retail-4721/entityId)
+    (:required [:specialized-food-retail-4721/entityId :specialized-food-retail-4721/concernType :specialized-food-retail-4721/severityLevel :specialized-food-retail-4721/flaggedAt :specialized-food-retail-4721/allergenExclusionRequired :specialized-food-retail-4721/resolvedAt :specialized-food-retail-4721/storeId])
+    (:invariant "Only log-sales-record, schedule-staffing-operation, coordinate-supply-order, and flag-food-safety-concern are permitted proposal types.")
+    (:meaning "Closed proposal-op allowlist enforcement"))
+
+  (class :specialized-food-retail-4721/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:specialized-food-retail-4721/DomainGovernedArtifact])
+    (:primary-key :specialized-food-retail-4721/entityId)
+    (:required [:specialized-food-retail-4721/entityId :specialized-food-retail-4721/orderStatus :specialized-food-retail-4721/supplierName :specialized-food-retail-4721/estimatedDeliveryAt :specialized-food-retail-4721/totalCost :specialized-food-retail-4721/storeId])
+    (:invariant "Every proposal must traverse the full lifecycle: proposal → advise → govern → decide → commit|hold|escalate.")
+    (:meaning "Structured oversight lifecycle"))
+
+  (class :specialized-food-retail-4721/StaffingOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:specialized-food-retail-4721/DomainGovernedArtifact])
+    (:primary-key :specialized-food-retail-4721/entityId)
+    (:required [:specialized-food-retail-4721/entityId :specialized-food-retail-4721/operationDate :specialized-food-retail-4721/staffCount :specialized-food-retail-4721/shiftType :specialized-food-retail-4721/storeId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled staffing operation for a specialized food retail store, coordinated through the governor."))
+
+  (relation :specialized-food-retail-4721/storeProposals
+    (:from :specialized-food-retail-4721/SpecializedFoodStore)
+    (:to :specialized-food-retail-4721/GovernorProposal)
+    (:foreign-key :specialized-food-retail-4721/entityId))
+
+  (relation :specialized-food-retail-4721/proposalDecision
+    (:from :specialized-food-retail-4721/GovernorProposal)
+    (:to :specialized-food-retail-4721/GovernorDecision)
+    (:foreign-key :specialized-food-retail-4721/entityId))
+
+  (relation :specialized-food-retail-4721/storeSafetyConcerns
+    (:from :specialized-food-retail-4721/SpecializedFoodStore)
+    (:to :specialized-food-retail-4721/FoodSafetyConcern)
+    (:foreign-key :specialized-food-retail-4721/entityId))
+
+  (relation :specialized-food-retail-4721/storeSupplyOrders
+    (:from :specialized-food-retail-4721/SpecializedFoodStore)
+    (:to :specialized-food-retail-4721/SupplyOrder)
+    (:foreign-key :specialized-food-retail-4721/entityId))
+
+  (relation :specialized-food-retail-4721/storeStaffingOperations
+    (:from :specialized-food-retail-4721/SpecializedFoodStore)
+    (:to :specialized-food-retail-4721/StaffingOperation)
+    (:foreign-key :specialized-food-retail-4721/entityId))
+
+  (action :specialized-food-retail-4721/log-sales-record
+    (:target :specialized-food-retail-4721/GovernorProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a sales record as a proposal to the governor for oversight; effect must be :propose."))
+
+  (action :specialized-food-retail-4721/schedule-staffing-operation
+    (:target :specialized-food-retail-4721/StaffingOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a new staffing operation for a specialized food store through the governor pipeline."))
+
+  (action :specialized-food-retail-4721/coordinate-supply-order
+    (:target :specialized-food-retail-4721/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a supply order proposal for governor review and coordination."))
+
+  (action :specialized-food-retail-4721/flag-food-safety-concern
+    (:target :specialized-food-retail-4721/FoodSafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a food-safety concern for governor oversight; scope-excluded from finalizing clearance or overriding allergen exclusions."))
+
+  (action :specialized-food-retail-4721/verify-store-credentials
+    (:target :specialized-food-retail-4721/SpecializedFoodStore)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify that business registration and health permit exist and are independently registered for the store."))
+
+  (action :specialized-food-retail-4721/render-governor-decision
+    (:target :specialized-food-retail-4721/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a structured governor decision (commit, hold, or escalate) on a pending proposal."))
+
+)
