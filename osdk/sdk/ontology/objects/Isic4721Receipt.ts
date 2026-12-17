@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorProposal } from './GovernorProposal.js';
-import type { FoodSafetyConcern } from './FoodSafetyConcern.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { StaffingOperation } from './StaffingOperation.js';
+import type { Isic4721SchemeEntry } from './Isic4721SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SpecializedFoodStore {
+export namespace Isic4721Receipt {
   export type PropertyKeys =
-    | 'businessRegistrationExists'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'healthPermitExists'
-    | 'independentlyVerified'
-    | 'isicCode'
-    | 'storeName'
-    | 'storeType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly proposals: GovernorProposal.ObjectSet;
-    readonly safetyConcerns: FoodSafetyConcern.ObjectSet;
-    readonly staffingOperations: StaffingOperation.ObjectSet;
-    readonly supplyOrders: SupplyOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4721SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BusinessRegistrationExists'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly businessRegistrationExists: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace SpecializedFoodStore {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,33 +70,39 @@ export namespace SpecializedFoodStore {
     /**
      *   property status: active
      *
-     *   display name: 'HealthPermitExists'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly healthPermitExists: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndependentlyVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly independentlyVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoreName'
+     *   display name: 'RootCid'
      */
-    readonly storeName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoreType'
+     *   display name: 'SchemeEntryId'
      */
-    readonly storeType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace SpecializedFoodStore {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SpecializedFoodStore, SpecializedFoodStore.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4721Receipt, Isic4721Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpecializedFoodStore.Props = keyof SpecializedFoodStore.Props,
-  > = $Osdk.Instance<SpecializedFoodStore, OPTIONS, K>;
+    K extends keyof Isic4721Receipt.Props = keyof Isic4721Receipt.Props,
+  > = $Osdk.Instance<Isic4721Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpecializedFoodStore.Props = keyof SpecializedFoodStore.Props,
+    K extends keyof Isic4721Receipt.Props = keyof Isic4721Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SpecializedFoodStore extends $ObjectTypeDefinition {
+export interface Isic4721Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SpecializedFoodStore';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4721Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SpecializedFoodStore.ObjectSet;
-    props: SpecializedFoodStore.Props;
-    linksType: SpecializedFoodStore.Links;
-    strictProps: SpecializedFoodStore.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SpecializedFoodStore';
-    description: 'A specialized food retail store (butcher shop, bakery, fishmonger, greengrocer) under ISIC 4721, distinct from beverage retail (4722) and tobacco retail (4723).';
-    displayName: 'Specialized Food Store';
+    objectSet: Isic4721Receipt.ObjectSet;
+    props: Isic4721Receipt.Props;
+    linksType: Isic4721Receipt.Links;
+    strictProps: Isic4721Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4721Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4721.';
+    displayName: 'ISIC-4721 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface SpecializedFoodStore extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<GovernorProposal, true>;
-      safetyConcerns: $ObjectMetadata.Link<FoodSafetyConcern, true>;
-      staffingOperations: $ObjectMetadata.Link<StaffingOperation, true>;
-      supplyOrders: $ObjectMetadata.Link<SupplyOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4721SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BusinessRegistrationExists'
+       *   display name: 'CanonicalTargetId'
        */
-      businessRegistrationExists: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface SpecializedFoodStore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,33 +205,39 @@ export interface SpecializedFoodStore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HealthPermitExists'
+       *   display name: 'OntologyVerificationState'
        */
-      healthPermitExists: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndependentlyVerified'
+       *   display name: 'ReceiptId'
        */
-      independentlyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoreName'
+       *   display name: 'RootCid'
        */
-      storeName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoreType'
+       *   display name: 'SchemeEntryId'
        */
-      storeType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface SpecializedFoodStore extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SpecializedFoodStore';
+    rid: 'ri.Isic4721Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SpecializedFoodStore = {
+export const Isic4721Receipt = {
   type: 'object',
-  apiName: 'SpecializedFoodStore',
+  apiName: 'Isic4721Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SpecializedFoodStore',
+    rid: 'ri.Isic4721Receipt',
   },
-} satisfies SpecializedFoodStore & { internalDoNotUseMetadata: { rid: string } } as SpecializedFoodStore;
+} satisfies Isic4721Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4721Receipt;

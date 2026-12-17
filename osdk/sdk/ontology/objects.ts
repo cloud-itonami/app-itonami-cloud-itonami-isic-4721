@@ -1,6 +1,6 @@
-export { FoodSafetyConcern } from './objects/FoodSafetyConcern.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { GovernorProposal } from './objects/GovernorProposal.js';
-export { SpecializedFoodStore } from './objects/SpecializedFoodStore.js';
-export { StaffingOperation } from './objects/StaffingOperation.js';
-export { SupplyOrder } from './objects/SupplyOrder.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic4721ConceptNode } from './objects/Isic4721ConceptNode.js';
+export { Isic4721CrosswalkEdge } from './objects/Isic4721CrosswalkEdge.js';
+export { Isic4721Receipt } from './objects/Isic4721Receipt.js';
+export { Isic4721SchemeEntry } from './objects/Isic4721SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
